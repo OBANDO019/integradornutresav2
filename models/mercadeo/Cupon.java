@@ -8,7 +8,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "cupones")
@@ -29,6 +32,11 @@ public class Cupon {
 
     @Column(name = "usos_maximos", nullable = false)
     private Integer usosMaximos;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_campania", nullable = false)
+    @JsonBackReference(value = "campania-cupon")
+    private Campaña campaña;
 
     public Cupon() {
     }
@@ -55,4 +63,7 @@ public class Cupon {
 
     public Integer getUsosMaximos() { return usosMaximos; }
     public void setUsosMaximos(Integer usosMaximos) { this.usosMaximos = usosMaximos; }
+
+    public Campaña getCampaña() { return campaña; }
+    public void setCampaña(Campaña campaña) { this.campaña = campaña; }
 }
